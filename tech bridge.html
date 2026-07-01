@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tech Bridge — Empowering Every Mind</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Work+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#070f1a;
+  --forest:#0f2a1c;
+  --forest-light:#1b3f28;
+  --cream:#f6efd9;
+  --gold:#e8b84b;
+  --mint:#5fd1a0;
+  --terracotta:#c2553a;
+  --ink:#0a140f;
+  --line: rgba(246,239,217,0.14);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--ink);
+  color:var(--cream);
+  font-family:'Work Sans', sans-serif;
+  font-weight:400;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+body.locked{overflow:hidden; height:100vh;}
+#site-content{display:none;}
+body.entered #site-content{display:block;}
+body.entered #splash{display:none;}
+#splash{position:fixed; inset:0; z-index:200;}
+#splash .hero{min-height:100vh;}
+h1,h2,h3,h4{font-family:'Fraunces', serif; font-weight:700; letter-spacing:-0.01em;}
+a{color:inherit; text-decoration:none;}
+.eyebrow{
+  font-family:'JetBrains Mono', monospace;
+  font-size:0.7rem;
+  letter-spacing:0.28em;
+  text-transform:uppercase;
+  color:var(--gold);
+}
+.wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+::selection{background:var(--mint); color:var(--ink);}
+
+/* ===== NAV ===== */
+nav{
+  position:fixed; top:0; left:0; right:0; z-index:50;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:20px 40px;
+  background:linear-gradient(to bottom, rgba(7,15,26,0.9), transparent);
+  backdrop-filter:blur(2px);
+}
+.nav-brand{display:flex; align-items:center; gap:10px; font-family:'JetBrains Mono'; font-size:0.85rem; letter-spacing:0.12em; text-transform:uppercase;}
+.nav-brand svg{width:26px; height:26px;}
+.nav-links{display:flex; gap:34px; font-size:0.85rem;}
+.nav-links a{opacity:0.85; transition:opacity .2s, color .2s;}
+.nav-links a:hover{opacity:1; color:var(--mint);}
+.lang-pill{
+  border:1px solid var(--line); border-radius:999px; padding:6px 14px;
+  font-family:'JetBrains Mono'; font-size:0.7rem; letter-spacing:0.08em;
+  display:flex; gap:8px; cursor:default;
+}
+.lang-pill span{opacity:0.45;}
+.lang-pill span.active{opacity:1; color:var(--gold);}
+
+/* ===== HERO ===== */
+.hero{
+  position:relative; min-height:100vh;
+  background:
+    radial-gradient(ellipse 700px 500px at 50% 46%, rgba(232,184,75,0.16), transparent 60%),
+    linear-gradient(to bottom, #050a13 0%, #0a1a14 38%, #122a1b 62%, #1a3a23 100%);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; padding:140px 24px 0;
+  overflow:hidden;
+}
+.stars{position:absolute; inset:0; opacity:0.5;}
+.hero-icon{margin-bottom:28px; position:relative; z-index:2;}
+.hero-icon svg{width:84px; height:auto;}
+.hero-rule{
+  display:flex; align-items:center; justify-content:center; gap:18px;
+  margin-bottom:22px; position:relative; z-index:2;
+}
+.hero-rule .ln{width:90px; height:1px; background:linear-gradient(to right, transparent, var(--gold)); }
+.hero-rule .ln.right{background:linear-gradient(to left, transparent, var(--mint));}
+.hero-rule .dot{width:5px; height:5px; border-radius:50%; background:var(--gold);}
+.hero h1{
+  font-size:clamp(2.6rem, 7vw, 5.6rem);
+  line-height:0.98;
+  position:relative; z-index:2;
+}
+.hero h1 .l1{color:var(--cream);}
+.hero h1 .l1 .accent{color:var(--gold);}
+.hero h1 .l2{
+  display:block; color:var(--mint); font-size:0.62em; letter-spacing:0.04em; margin-top:6px;
+  font-style:italic; font-weight:500;
+}
+.hero-tag{
+  margin-top:26px; font-family:'JetBrains Mono'; font-size:0.78rem;
+  letter-spacing:0.32em; text-transform:uppercase; opacity:0.75; position:relative; z-index:2;
+}
+.hero-cta{
+  margin-top:46px; display:flex; gap:16px; flex-wrap:wrap; justify-content:center; z-index:2; position:relative;
+}
+.btn{
+  font-family:'Work Sans'; font-weight:600; font-size:0.92rem;
+  padding:14px 30px; border-radius:3px; transition:transform .2s, box-shadow .2s;
+  display:inline-block;
+}
+.btn-primary{background:var(--gold); color:var(--ink);}
+.btn-primary:hover{transform:translateY(-2px); box-shadow:0 10px 24px rgba(232,184,75,0.25);}
+.btn-ghost{border:1px solid var(--line); color:var(--cream);}
+.btn-ghost:hover{border-color:var(--mint); color:var(--mint); transform:translateY(-2px);}
+
+/* village silhouette footer of hero */
+.village{
+  position:relative; width:100%; height:230px; margin-top:80px; z-index:2;
+  background:linear-gradient(to bottom, transparent, rgba(15,30,20,0.4));
+}
+.village svg{position:absolute; bottom:0; left:0; width:100%; height:auto;}
+
+/* ===== QUICK BAR ===== */
+.quickbar{
+  background:#0c1810; border-bottom:1px solid var(--line);
+  padding:90px 0 36px;
+}
+.quickbar .wrap{display:flex; flex-direction:column; gap:24px;}
+.quickbar .eyebrow{display:block;}
+.quick-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:18px;}
+.quick-btn{
+  display:flex; align-items:center; gap:14px;
+  border:1px solid var(--line); border-radius:6px; padding:18px 20px;
+  background:rgba(246,239,217,0.02); transition:border-color .2s, transform .2s, background .2s;
+}
+.quick-btn:hover{border-color:var(--gold); transform:translateY(-3px); background:rgba(232,184,75,0.05);}
+.quick-btn .qicon{
+  width:42px; height:42px; flex-shrink:0; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  background:rgba(95,209,160,0.1); border:1px solid var(--line);
+}
+.quick-btn .qicon svg{width:22px; height:22px;}
+.quick-btn .qtext .qtitle{font-weight:600; font-size:0.95rem;}
+.quick-btn .qtext .qsub{font-size:0.76rem; opacity:0.6; margin-top:2px;}
+@media(max-width:900px){.quick-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:540px){.quick-grid{grid-template-columns:1fr;}}
+
+.device-strip{display:flex; align-items:center; gap:28px; flex-wrap:wrap; padding-top:8px; border-top:1px dashed var(--line); margin-top:6px;}
+.device-strip .dlabel{font-family:'JetBrains Mono'; font-size:0.7rem; letter-spacing:0.12em; text-transform:uppercase; opacity:0.55; margin-right:6px;}
+.device-strip .ditem{display:flex; align-items:center; gap:8px; font-size:0.82rem; opacity:0.8;}
+.device-strip .ditem svg{width:20px; height:20px; opacity:0.85;}
+
+section{position:relative; padding:120px 0;}
+.section-head{max-width:680px; margin-bottom:64px;}
+.section-head h2{font-size:clamp(1.9rem,4vw,2.8rem); margin-top:14px;}
+.section-head p{margin-top:18px; opacity:0.75; font-size:1.05rem; max-width:540px;}
+
+/* ===== THE GAP ===== */
+.gap-section{background:var(--ink);}
+.gap-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); margin-top:10px;}
+.gap-stat{background:var(--ink); padding:42px 30px;}
+.gap-stat .num{font-family:'Fraunces'; font-size:3rem; color:var(--gold); font-weight:700;}
+.gap-stat .lbl{margin-top:10px; font-size:0.92rem; opacity:0.75;}
+@media(max-width:760px){.gap-grid{grid-template-columns:1fr;}}
+
+/* ===== PATHS ===== */
+.paths-section{background:linear-gradient(180deg, var(--ink) 0%, #0c1810 100%);}
+.path-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:28px;}
+.path-card{
+  border:1px solid var(--line); border-radius:6px; padding:36px 30px;
+  background:rgba(246,239,217,0.02);
+  transition:border-color .25s, transform .25s, background .25s;
+  display:flex; flex-direction:column;
+}
+.path-card:hover{border-color:var(--mint); transform:translateY(-6px); background:rgba(95,209,160,0.04);}
+.path-card .tag{font-family:'JetBrains Mono'; font-size:0.7rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--mint);}
+.path-card h3{font-size:1.5rem; margin-top:14px;}
+.path-card p{margin-top:14px; opacity:0.7; font-size:0.95rem; flex-grow:1;}
+.path-card .go{margin-top:22px; font-size:0.88rem; font-weight:600; color:var(--gold); display:flex; align-items:center; gap:6px;}
+@media(max-width:900px){.path-grid{grid-template-columns:1fr;}}
+
+/* ===== ROADMAP ===== */
+.road-section{background:#0c1810;}
+.road-list{margin-top:10px; border-top:1px solid var(--line);}
+.road-step{
+  display:grid; grid-template-columns:90px 1fr; gap:28px;
+  padding:34px 0; border-bottom:1px solid var(--line);
+}
+.road-step .stage{font-family:'JetBrains Mono'; color:var(--gold); font-size:0.85rem; padding-top:4px;}
+.road-step h4{font-size:1.25rem; margin-bottom:8px;}
+.road-step p{opacity:0.72; font-size:0.95rem; max-width:620px;}
+.road-step .tools{margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;}
+.road-step .tools span{
+  font-family:'JetBrains Mono'; font-size:0.72rem; border:1px solid var(--line);
+  padding:5px 11px; border-radius:999px; opacity:0.8;
+}
+
+/* ===== RESOURCES ===== */
+.res-section{background:var(--ink);}
+.res-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:22px;}
+.res-card{border:1px solid var(--line); border-radius:6px; padding:26px 22px; transition:border-color .2s;}
+.res-card:hover{border-color:var(--gold);}
+.res-card .icon{font-size:1.6rem;}
+.res-card h4{font-size:1.05rem; margin-top:16px;}
+.res-card p{font-size:0.85rem; opacity:0.65; margin-top:8px;}
+@media(max-width:900px){.res-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:540px){.res-grid{grid-template-columns:1fr;}}
+
+/* ===== STORY ===== */
+.story-section{
+  background:linear-gradient(135deg, #122a1b, #0a1a14);
+  border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+}
+.story-grid{display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center;}
+.story-grid blockquote{font-family:'Fraunces'; font-style:italic; font-size:1.5rem; line-height:1.5; color:var(--cream);}
+.story-grid blockquote span{color:var(--mint); font-style:normal;}
+.story-grid .signoff{margin-top:24px; font-family:'JetBrains Mono'; font-size:0.78rem; letter-spacing:0.1em; opacity:0.65;}
+@media(max-width:860px){.story-grid{grid-template-columns:1fr;}}
+
+/* ===== JOIN / CTA ===== */
+.join-section{background:var(--ink); text-align:center;}
+.join-section h2{font-size:clamp(2rem,5vw,3.2rem); max-width:680px; margin:0 auto;}
+.join-section p{margin:22px auto 0; opacity:0.7; max-width:480px;}
+.join-cta{margin-top:38px; display:flex; gap:16px; justify-content:center; flex-wrap:wrap;}
+
+/* ===== FOOTER ===== */
+footer{background:#060c08; padding:60px 0 30px; border-top:1px solid var(--line);}
+.foot-grid{display:flex; justify-content:space-between; flex-wrap:wrap; gap:40px;}
+.foot-brand{max-width:280px;}
+.foot-brand .nav-brand{margin-bottom:14px;}
+.foot-brand p{font-size:0.85rem; opacity:0.6;}
+.foot-cols{display:flex; gap:70px; flex-wrap:wrap;}
+.foot-col h5{font-family:'JetBrains Mono'; font-size:0.72rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold); margin-bottom:16px;}
+.foot-col a{display:block; font-size:0.88rem; opacity:0.7; margin-bottom:10px;}
+.foot-col a:hover{opacity:1; color:var(--mint);}
+.foot-bottom{margin-top:50px; padding-top:24px; border-top:1px solid var(--line); font-size:0.78rem; opacity:0.5; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;}
+
+/* reduced motion */
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} .btn,.path-card{transition:none;} }
+
+.fade-up{opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease;}
+.fade-up.in{opacity:1; transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<!-- SPLASH (entry screen) -->
+<div id="splash">
+  <header class="hero">
+    <div class="hero-icon">
+      <svg viewBox="0 0 100 80" fill="none">
+        <path d="M0 4 C2 1 5 2.5 6 4" stroke="#5fd1a0" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M15 65 L50 12 L85 65" stroke="#e8b84b" stroke-width="3" fill="none"/>
+        <circle cx="50" cy="28" r="3" fill="#5fd1a0"/>
+        <path d="M38 65 V46 M62 65 V46" stroke="#5fd1a0" stroke-width="2.5"/>
+        <rect x="40" y="68" width="20" height="12" stroke="#e8b84b" stroke-width="2.5" fill="none"/>
+        <path d="M44 14 Q50 4 56 14" stroke="#5fd1a0" stroke-width="2" fill="none"/>
+      </svg>
+    </div>
+    <div class="hero-rule"><div class="ln"></div><div class="dot"></div><div class="ln right"></div></div>
+    <p class="eyebrow">Empowering every mind</p>
+    <h1>
+      <span class="l1">TECH</span>
+      <span class="l2">Bridge</span>
+    </h1>
+    <p class="hero-tag">Knowledge beyond boundaries</p>
+    <div class="hero-cta">
+      <button id="enterBtn" class="btn btn-primary">Enter</button>
+    </div>
+
+    <div class="village">
+      <svg viewBox="0 0 1400 230" preserveAspectRatio="none">
+        <path d="M0 140 Q200 90 400 130 T800 120 T1400 140 V230 H0 Z" fill="#1b3f28" opacity="0.6"/>
+        <path d="M0 180 Q250 140 500 175 T1000 165 T1400 185 V230 H0 Z" fill="#15301f"/>
+        <g fill="#0e2316">
+          <rect x="120" y="155" width="6" height="40"/><circle cx="123" cy="148" r="22"/>
+          <rect x="1240" y="150" width="6" height="44"/><circle cx="1243" cy="142" r="24"/>
+          <rect x="980" y="160" width="5" height="35"/><circle cx="982" cy="153" r="18"/>
+        </g>
+        <path d="M610 195 L650 160 L690 195 Z" fill="#0e2316"/>
+        <rect x="625" y="195" width="50" height="35" fill="#0e2316"/>
+        <path d="M730 200 L760 175 L790 200 Z" fill="#0e2316"/>
+        <rect x="740" y="200" width="40" height="30" fill="#0e2316"/>
+      </svg>
+    </div>
+  </header>
+</div>
+
+<!-- MAIN SITE -->
+<div id="site-content">
+<nav>
+  <div class="nav-brand">
+    <svg viewBox="0 0 60 60" fill="none"><path d="M10 38 L30 12 L50 38" stroke="#e8b84b" stroke-width="2.5" fill="none"/><circle cx="30" cy="24" r="2" fill="#5fd1a0"/><path d="M22 38 V30 M38 38 V30" stroke="#5fd1a0" stroke-width="2"/><rect x="24" y="40" width="12" height="9" stroke="#e8b84b" stroke-width="2" fill="none"/></svg>
+    Tech&nbsp;Bridge
+  </div>
+  <div class="nav-links">
+    <a href="#paths">Paths</a>
+    <a href="#roadmap">Roadmap</a>
+    <a href="#resources">Resources</a>
+    <a href="#story">Why</a>
+  </div>
+  <div class="lang-pill"><span class="active">EN</span><span>हिं</span><span>తె</span><span>+</span></div>
+</nav>
+
+<section class="quickbar">
+  <div class="wrap">
+    <span class="eyebrow">Jump to</span>
+    <div class="quick-grid">
+      <a href="#paths" class="quick-btn">
+        <span class="qicon"><svg viewBox="0 0 24 24" fill="none" stroke="#5fd1a0" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+        <span class="qtext"><div class="qtitle">Current Study</div><div class="qsub">Continue where you left off</div></span>
+      </a>
+      <a href="#resources" class="quick-btn">
+        <span class="qicon"><svg viewBox="0 0 24 24" fill="none" stroke="#5fd1a0" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
+        <span class="qtext"><div class="qtitle">Resources</div><div class="qsub">Offline kits, audio &amp; more</div></span>
+      </a>
+      <a href="#roadmap" class="quick-btn">
+        <span class="qicon"><svg viewBox="0 0 24 24" fill="none" stroke="#5fd1a0" stroke-width="2"><path d="M3 11h6v10H3zM15 3h6v18h-6zM9 6h6v15H9z"/></svg></span>
+        <span class="qtext"><div class="qtitle">Roadmap</div><div class="qsub">Your step-by-step path</div></span>
+      </a>
+      <a href="#story" class="quick-btn">
+        <span class="qicon"><svg viewBox="0 0 24 24" fill="none" stroke="#5fd1a0" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+        <span class="qtext"><div class="qtitle">Mentors</div><div class="qsub">Talk to a real person</div></span>
+      </a>
+    </div>
+
+    <div class="device-strip">
+      <span class="dlabel">Works on</span>
+      <span class="ditem"><svg viewBox="0 0 24 24" fill="none" stroke="#e8b84b" stroke-width="2"><rect x="2" y="4" width="20" height="13" rx="1"/><path d="M8 21h8M12 17v4"/></svg> Laptop</span>
+      <span class="ditem"><svg viewBox="0 0 24 24" fill="none" stroke="#e8b84b" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M10 18h4"/></svg> Tablet</span>
+      <span class="ditem"><svg viewBox="0 0 24 24" fill="none" stroke="#e8b84b" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg> Smartphone</span>
+      <span class="ditem"><svg viewBox="0 0 24 24" fill="none" stroke="#e8b84b" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="1"/><path d="M8 21h8M12 17v4"/><circle cx="18" cy="8" r="1.5"/></svg> Desktop PC</span>
+      <span class="ditem"><svg viewBox="0 0 24 24" fill="none" stroke="#e8b84b" stroke-width="2"><path d="M3 18v-2a9 9 0 0 1 18 0v2"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg> Community center kiosk</span>
+    </div>
+  </div>
+</section>
+
+<!-- THE GAP -->
+<section class="gap-section">
+  <div class="wrap">
+    <div class="section-head fade-up">
+      <p class="eyebrow">The problem</p>
+      <h2>The gap isn't talent. It's access.</h2>
+      <p>Most students in government and rural schools never see what's possible with AI and modern tech — not because they can't learn it, but because no one ever showed them where to start.</p>
+    </div>
+    <div class="gap-grid fade-up">
+      <div class="gap-stat"><div class="num">65%+</div><div class="lbl">of India's students are in rural areas, with far less exposure to current technology</div></div>
+      <div class="gap-stat"><div class="num">1 in 10</div><div class="lbl">rural students report ever using an AI tool before college</div></div>
+      <div class="gap-stat"><div class="num">0 → 1</div><div class="lbl">Tech Bridge exists to be that first step — simple, free, in your language</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PATHS -->
+<section class="paths-section" id="paths">
+  <div class="wrap">
+    <div class="section-head fade-up">
+      <p class="eyebrow">Start here</p>
+      <h2>Pick the path that fits you</h2>
+      <p>No two learners start in the same place. Tell us where you are, and we'll show you exactly what to learn next — no jargon, no assumptions.</p>
+    </div>
+    <div class="path-grid">
+      <div class="path-card fade-up">
+        <span class="tag">For complete beginners</span>
+        <h3>Never used a computer for learning before?</h3>
+        <p>Start with the absolute basics — what a smartphone, internet, and AI tool actually are, in your own language, with no prior knowledge assumed.</p>
+        <a href="#roadmap" class="go" data-roadmap="beginner">Start from zero →</a>
+      </div>
+      <div class="path-card fade-up">
+        <span class="tag">For school &amp; college students</span>
+        <h3>Want to build real skills for the future?</h3>
+        <p>Structured paths in coding, AI tools, and digital literacy — built around what's actually used in classrooms and jobs today.</p>
+        <a href="#roadmap" class="go" data-roadmap="student">See student paths →</a>
+      </div>
+      <div class="path-card fade-up">
+        <span class="tag">For job seekers</span>
+        <h3>Trying to become job-ready?</h3>
+        <p>Practical, in-demand skills — from using AI tools at work to basic programming — with guidance on what employers are actually asking for.</p>
+        <a href="#roadmap" class="go" data-roadmap="jobseeker">See job-ready path →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section class="road-section" id="roadmap">
+  <div class="wrap">
+    <div class="section-head fade-up">
+      <p class="eyebrow">How it works</p>
+      <h2>A roadmap built for where you're starting</h2>
+      <p>Beginners, students, and job seekers don't need the same four steps. Pick your track below — each one is its own path, start to finish.</p>
+    </div>
+
+    <div class="road-tabs fade-up">
+      <button class="road-tab active" data-tab="beginner">Complete Beginner</button>
+      <button class="road-tab" data-tab="student">Student</button>
+      <button class="road-tab" data-tab="jobseeker">Job Seeker</button>
+    </div>
+
+    <!-- BEGINNER -->
+    <div class="road-list" data-panel="beginner">
+      <div class="road-step fade-up">
+        <div class="stage">Stage 01</div>
+        <div>
+          <h4>Get comfortable with a device</h4>
+          <p>Learn to confidently turn on, navigate, and use a smartphone or shared computer — the part most courses assume you already know.</p>
+          <div class="tools"><span>Smartphone basics</span><span>Typing &amp; touch navigation</span><span>Charging &amp; storage</span></div>
+        </div>
+      </div>
+      <div class="road-step fade-up">
+        <div class="stage">Stage 02</div>
+        <div>
+          <h4>Use the internet safely</h4>
+          <p>Search for what you need, tell real information from fake, and protect yourself from scams and unsafe links.</p>
+          <div class="tools"><span>Safe browsing</span><span>Spotting scams</span><span>Search basics</span></div>
+        </div>
+      </div>
+      <div class="road-step fade-up">
+        <div class="stage">Stage 03</div>
+        <div>
+          <h4>Try your first AI tool</h4>
+          <p>A guided, no-pressure first try at asking an AI tool a question — in your own language — to see what it can actually help with.</p>
+          <div class="tools"><span>ChatGPT &amp; Claude (intro)</span><span>Voice typing</span><span>Translate apps</span></div>
+        </div>
+      </div>
+      <div class="road-step fade-up">
+        <div class="stage">Stage 04</div>
+        <div>
+          <h4>Decide what's next for you</h4>
+          <p>Use what you've learned to choose a direction — school subjects, a trade skill, or moving on to the Student or Job Seeker path.</p>
+          <div class="tools"><span>Self-assessment</span><span>Path picker</span><span>Local helper contacts</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STUDENT -->
+    <div class="road-list" data-panel="student" style="display:none;">
+      <div class="road-step fade-up">
+        <div class="stage">Stage 01</div>
+        <div>
+          <h4>Build your digital foundation</h4>
+          <p>Comfortable typing, file handling, and using school tools like email, docs, and presentations — the basics every subject now needs.</p>
+          <div class="tools"><span>Typing &amp; documents</span><span>Google/Office basics</span><span>Email etiquette</span></div>
+        </div>
+      </div>
+      <div class="road-step fade-up">
+        <div class="stage">Stage 02</div>
+        <div>
+          <h4>Use AI tools the right way for school</h4>
+          <p>How to use AI tools to actually understand a topic — for homework help, exam revision, and research — without just copying answers.</p>
+          <div class="tools"><span>ChatGPT &amp; Claude for study</span><span>Research &amp; summarizing</span><span>Academic honesty</span></div>
+        </div>
+      </div>
+      <div class="road-step fade-up">
+        <div class="stage">Stage 03</div>
+        <div>
+          <h4>Learn to code, the friendly way</h4>
+          <p>Your first real programming language, taught through small, satisfying projects instead of theory-heavy lectures.</p>
+          <div class="tools"><span>Python basics</span><span>Scratch (for younger students)</span><span>Mini projects</span></div>
+        </div>
+      </div>
+      <div class="road-step fade-up">
+        <div class="stage">Stage 04</div>
+        <div>
+          <h4>Build a portfolio &amp; explore careers</h4>
+          <p>Put together your first project portfolio and explore tech-related careers and competitions open to school and college students.</p>
+          <div class="tools"><span>Portfolio building</span><span>Olympiads &amp; hackathons</span><span>Career exploration</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- JOB SEEKER -->
+    <div class="road-list" data-panel="jobseeker" style="display:none;">
+      <div class="road-step fade-up">
+        <div class="stage">Stage 01</div>
+        <div>
+          <h4>Get workplace-ready digitally</h4>
+          <p>Professional email, spreadsheets, video calls, and cloud file sharing — the everyday tools almost every job now expects.</p>
+          <div class="tools"><span>Email &amp; calendars</span><span>Excel/Sheets basics</span><span>Video call etiquette</span></div>
+        </div>
+      </div>
+      <div class="road-step fade-up">
+        <div class="stage">Stage 02</div>
+        <div>
+          <h4>Use AI tools at work</h4>
+          <p>Practical ways people are using AI tools on the job today — drafting, organizing, problem-solving — and how to use them honestly.</p>
+          <div class="tools"><span>ChatGPT &amp; Claude at work</span><span>AI for writing &amp; drafts</span><span>Productivity tools</span></div>
+        </div>
+      </div>
+      <div class="road-step fade-up">
+        <div class="stage">Stage 03</div>
+        <div>
+          <h4>Pick a practical skill track</h4>
+          <p>Choose a focused, in-demand skill — basic coding, digital marketing, data entry, or freelancing — and build it through real tasks.</p>
+          <div class="tools"><span>No-code &amp; basic coding</span><span>Digital marketing basics</span><span>Freelance platforms</span></div>
+        </div>
+      </div>
+      <div class="road-step fade-up">
+        <div class="stage">Stage 04</div>
+        <div>
+          <h4>Get hired</h4>
+          <p>Build a resume that gets noticed, prepare for interviews, and connect with local job boards and mentors who can vouch for you.</p>
+          <div class="tools"><span>Resume building</span><span>Interview prep</span><span>Mentor &amp; job connect</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- RESOURCES -->
+<section class="res-section" id="resources">
+  <div class="wrap">
+    <div class="section-head fade-up">
+      <p class="eyebrow">Always free</p>
+      <h2>Resources built for low bandwidth, real life</h2>
+      <p>Everything works on a basic smartphone and a patchy connection. Download once, learn anywhere.</p>
+    </div>
+    <div class="res-grid">
+      <div class="res-card fade-up"><div class="icon">📶</div><h4>Offline lessons</h4><p>Download lessons once, learn without the internet later.</p></div>
+      <div class="res-card fade-up"><div class="icon">🗣️</div><h4>Regional languages</h4><p>Hindi, Telugu, and more — your language, not just English.</p></div>
+      <div class="res-card fade-up"><div class="icon">🎧</div><h4>Audio-first lessons</h4><p>For low literacy or low-data situations, listen instead of read.</p></div>
+      <div class="res-card fade-up"><div class="icon">🤝</div><h4>Volunteer mentors</h4><p>Real people, including past learners, answering real questions.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="story-section" id="story">
+  <div class="wrap story-grid">
+    <div class="fade-up">
+      <p class="eyebrow">Why this exists</p>
+      <h2 style="margin-top:14px; font-size:2rem;">It took me until my internship to discover tools that could've changed everything.</h2>
+    </div>
+    <div class="fade-up">
+      <blockquote>"I didn't know what <span>AI tools</span> even were until I started my internship. If I'd known earlier, I would've grown so much faster. Rural and government-school students face that same gap — just bigger."</blockquote>
+      <div class="signoff">— Founder, Tech Bridge</div>
+    </div>
+  </div>
+</section>
+
+<!-- JOIN -->
+<section class="join-section">
+  <div class="wrap">
+    <p class="eyebrow fade-up">Join the bridge</p>
+    <h2 class="fade-up">Knowledge shouldn't depend on your zip code.</h2>
+    <p class="fade-up">Whether you're a student, a parent, a teacher, or someone who wants to volunteer — there's a place for you here.</p>
+    <div class="join-cta fade-up">
+      <a href="#" class="btn btn-primary">Start learning — it's free</a>
+      <a href="#" class="btn btn-ghost">Become a mentor</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="nav-brand">
+          <svg viewBox="0 0 60 60" fill="none"><path d="M10 38 L30 12 L50 38" stroke="#e8b84b" stroke-width="2.5" fill="none"/><circle cx="30" cy="24" r="2" fill="#5fd1a0"/></svg>
+          Tech&nbsp;Bridge
+        </div>
+        <p>A free learning bridge for rural students and anyone starting their tech journey from zero.</p>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <h5>Learn</h5>
+          <a href="#paths">Paths</a><a href="#roadmap">Roadmap</a><a href="#resources">Resources</a>
+        </div>
+        <div class="foot-col">
+          <h5>Community</h5>
+          <a href="#">Mentors</a><a href="#">Volunteer</a><a href="#story">Our story</a>
+        </div>
+        <div class="foot-col">
+          <h5>Language</h5>
+          <a href="#">English</a><a href="#">हिन्दी</a><a href="#">తెలుగు</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Tech Bridge. Knowledge beyond boundaries.</span>
+      <span>Built for every mind, everywhere.</span>
+    </div>
+  </div>
+</footer>
+
+
+</div><!-- /site-content -->
+
+<script>
+document.body.classList.add('locked');
+document.getElementById('enterBtn').addEventListener('click', ()=>{
+  document.body.classList.add('entered');
+  document.body.classList.remove('locked');
+  window.scrollTo(0,0);
+});
+
+const els = document.querySelectorAll('.fade-up');
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+},{threshold:0.15});
+els.forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
